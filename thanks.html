@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご参加ありがとうございました | 富士松地区 風向き観測プロジェクト</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ffffff 50%, #f0f9ff 100%);
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --accent-color: #38bdf8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 風の動きをイメージした背景アニメーション */
+        .wind-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. Main Visual */
+        .hero {
+            height: 100vh;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-sub);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 5px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+
+        /* 2. Stats */
+        .stats-container {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin: 0;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+
+        /* 3. Message */
+        .message-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .message-card p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* 4. Project Info */
+        .project-info {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 30px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+        }
+
+        .project-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .project-info li {
+            margin-bottom: 10px;
+            display: flex;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 8px;
+        }
+
+        .project-info li span {
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 120px;
+        }
+
+        /* 5. Final Message */
+        .footer {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer p.thanks {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.8rem; }
+            .stat-number { font-size: 3.5rem; }
+            .message-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wind-bg">
+        <!-- SVG pattern for wind/clouds can go here -->
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="windPattern" x="0" y="0" width="400" height="400" patternUnits="userSpaceOnUse">
+                    <path d="M0 100 Q 100 50 200 100 T 400 100" fill="none" stroke="white" stroke-width="1" opacity="0.5" />
+                    <path d="M0 200 Q 150 150 300 200 T 400 200" fill="none" stroke="white" stroke-width="1" opacity="0.3" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#windPattern)" />
+        </svg>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h1>ご参加ありがとうございました。</h1>
+            <p>「富士松地区 風向き観測プロジェクト」<br>みんなの観測が、ひとつの記録になりました。</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                </svg>
+                <span>SCROLL</span>
+            </div>
+        </section>
+
+        <section class="stats-container">
+            <h2 style="font-size: 1.5rem; margin-bottom: 2rem;">観測実績</h2>
+            <p class="stat-number" id="counter">0</p>
+            <p class="stat-label">集まった風向きの観測記録</p>
+        </section>
+
+        <section class="message-section">
+            <div class="message-card">
+                <p>今回のプロジェクトでは、クラスみんなで力を合わせ、実際の場所で風向きを観測しました。</p>
+                <p>一人ひとりの観測が集まり、合計<span style="font-weight:bold; color:var(--accent-color);">45件</span>の風向きの記録が集まりました。</p>
+                <p>忙しい中、位置情報や風向きの入力に協力してくださったみんあに、心から感謝しています。</p>
+                <p>みんなの協力があったからこそ、この探究活動を形にすることができました。</p>
+                <p style="margin-top: 2rem; font-weight: bold;">今回のプロジェクトに参加してくれたクラスのみんな、本当にありがとうございました。</p>
+            </div>
+        </section>
+
+        <section class="project-info-section">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">プロジェクト概要</h2>
+            <div class="project-info">
+                <ul>
+                    <li><span>プロジェクト名</span> 富士松地区 風向き観測プロジェクト</li>
+                    <li><span>活動内容</span> 地域の風向きの観測と記録</li>
+                    <li><span>目的</span> 地域における風の流れを調査すること</li>
+                    <li><span>観測記録数</span> 45件</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="thanks">ご協力いただき、本当にありがとうございました。</p>
+            <p class="thanks">thank you by 2026.11.30</p>
+        </footer>
+    </div>
+
+    <script>
+        // 1. Intersection Observer for Fade-in effects
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    if (entry.target.classList.contains('stats-container')) {
+                        startCounter();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 2. Counter Animation
+        let counterStarted = false;
+        function startCounter() {
+            if (counterStarted) return;
+            counterStarted = true;
+            const target = 45;
+            const element = document.getElementById('counter');
+            let count = 0;
+            const speed = 50; // ms
+
+            const updateCount = () => {
+                if (count < target) {
+                    count++;
+                    element.innerText = count;
+                    setTimeout(updateCount, speed);
+                } else {
+                    element.innerText = target;
+                }
+            };
+            updateCount();
+        }
+    </script>
+</body>
+</html>

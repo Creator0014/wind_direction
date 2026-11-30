@@ -43,11 +43,11 @@
         }
 
         section {
-            min-height: 60vh;
+            min-height: 40vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 80px 0;
+            padding: 60px 0;
             opacity: 0;
             transform: translateY(30px);
             transition: all 1s ease-out;
@@ -60,12 +60,26 @@
 
         /* 1. Main Visual */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
             position: relative;
+            padding: 20px 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 0 0 1rem 0;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            margin: 0;
         }
 
         /* Scroll Down Indicator */
@@ -173,9 +187,19 @@
         }
 
         @media (max-width: 640px) {
+            section {
+                padding: 30px 0;
+                min-height: 30vh;
+            }
+            .hero {
+                padding-top: 40px;
+            }
             .hero h1 { font-size: 1.8rem; }
             .stat-number { font-size: 3.5rem; }
             .message-card { padding: 25px; }
+            .scroll-indicator {
+                bottom: 30px;
+            }
         }
     </style>
 </head>
@@ -215,7 +239,7 @@
             <div class="message-card">
                 <p>今回のプロジェクトでは、クラスみんなで力を合わせ、実際の場所で風向きを観測しました。</p>
                 <p>一人ひとりの観測が集まり、合計<span style="font-weight:bold; color:var(--accent-color);">45件</span>の風向きの記録が集まりました。</p>
-                <p>忙しい中、位置情報や風向きの入力に協力してくださったみんあに、心から感謝しています。</p>
+                <p>忙しい中、位置情報や風向きの入力に協力してくださったみんなに、心から感謝しています。</p>
                 <p>みんなの協力があったからこそ、この探究活動を形にすることができました。</p>
                 <p style="margin-top: 2rem; font-weight: bold;">今回のプロジェクトに参加してくれたクラスのみんな、本当にありがとうございました。</p>
             </div>
